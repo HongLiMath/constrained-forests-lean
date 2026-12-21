@@ -5,7 +5,10 @@ set_option autoImplicit false
 namespace ConstrainedForest.Instance
 variable (I : Instance)
 def denominator : Rat := gridQ (I.N:Rat)-(I.m:Rat)
-def pairsAt (y : I.Point) (e : Fin I.m) : Nat := (y e*I.denominator/2).floor.toNat
+/-- The cap protects the table size even on off-grid intermediate inputs.
+    On every normal input, the equality below proves that it is inactive. -/
+def pairsAt (y : I.Point) (e : Fin I.m) : Nat :=
+  min (y e*I.denominator/2).floor.toNat (I.N^5)
 def copies (y : I.Point) (e : Fin I.m) : Nat := 2*I.pairsAt y e
 def copySize : Rat := (2/thresholdCF)/I.denominator
 
@@ -14,7 +17,7 @@ theorem q_cast : ((I.N^5:Nat):Rat) = gridQ (I.N:Rat) := by
   simp only [show I.N^5 = I.N*I.N*I.N*I.N*I.N by
     simp only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul],Rat.natCast_mul,gridQ]
 
-theorem pairs_grid (x : I.Point) (e : Fin I.m) :
+theorem pairs_grid (x : I.Point) (hx : I.inBox x) (e : Fin I.m) :
     I.pairsAt (I.gridPoint x) e = (gridQ (I.N:Rat)*x e).floor.toNat := by
   unfold pairsAt denominator
   rw [I.grid_multiple]
@@ -23,15 +26,15 @@ theorem pairs_grid (x : I.Point) (e : Fin I.m) :
     have h := twice_half (2*a)
     grind
   rw [he,Rat.floor_intCast]
-
-theorem copies_bound {y : I.Point} (hy : I.normal y) (e : Fin I.m) :
-    I.copies y e ≤ 2*I.N^5 := by
-  obtain ⟨x,hx,rfl⟩ := hy
-  apply Nat.mul_le_mul_left
-  rw [I.pairs_grid,Int.toNat_le,← Rat.intCast_le_intCast,Rat.intCast_natCast,I.q_cast]
+  apply Nat.min_eq_left
+  rw [Int.toNat_le,← Rat.intCast_le_intCast,Rat.intCast_natCast,I.q_cast]
   have h := Rat.mul_le_mul_of_nonneg_left (hx e).2 (Rat.le_of_lt I.gridQ_pos)
   rw [Rat.mul_one] at h
   exact Rat.le_trans (Rat.floor_le _) h
+
+theorem copies_bound {y : I.Point} (_hy : I.normal y) (e : Fin I.m) :
+    I.copies y e ≤ 2*I.N^5 :=
+  Nat.mul_le_mul_left _ (Nat.min_le_right _ _)
 
 theorem copies_exact {y : I.Point} (hy : I.normal y) (e : Fin I.m) :
     (I.copies y e:Rat) = y e * I.denominator := by
@@ -40,7 +43,7 @@ theorem copies_exact {y : I.Point} (hy : I.normal y) (e : Fin I.m) :
   have hp : 0 ≤ (gridQ (I.N:Rat)*x e).floor :=
     Rat.le_floor_iff.mpr (by rw [Rat.intCast_zero]; exact ht)
   unfold copies denominator
-  rw [I.pairs_grid,Rat.natCast_mul,Rat.natCast_ofNat,← Rat.intCast_natCast,
+  rw [I.pairs_grid x hx,Rat.natCast_mul,Rat.natCast_ofNat,← Rat.intCast_natCast,
     Int.toNat_of_nonneg hp,I.grid_multiple]
 
 theorem copy_pos : 0 < I.copySize := by
