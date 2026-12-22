@@ -1,0 +1,65 @@
+import PTIntervals
+import PTThreshold
+import PTAfterKruskal
+set_option autoImplicit false
+set_option maxRecDepth 4096
+namespace ConstrainedForest.PT
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+pt_derive _root_.ConstrainedForest.Instance.multiplier
+pt_derive _root_.ConstrainedForest.Instance.project
+pt_derive _root_.ConstrainedForest.Instance.Row.update
+pt_derive _root_.ConstrainedForest.Instance.nextPoint
+pt_derive _root_.ConstrainedForest.Law.permits
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.earnedProb
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.flagged
+pt_derive _root_.ConstrainedForest.Rounding.pick
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.gaps
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.chosenShift
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.microPrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.microFees
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.phase
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.rounded
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.inBuffer
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.exponent
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.theta
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.scale
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.fineLabel
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.fineBott
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.coarseBott
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.bufferAt
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.large
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Link.price
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Link.premiumCost
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.majorPrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.conflictFee
+pt_derive _root_.ConstrainedForest.Law.miss
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.bypass
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.visit
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.fineSide
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.flipKey
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.flipTrail
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sideDist
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Link.ticket
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.rewards
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.succeeds
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.accepted
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.acceptedLinks
+pt_derive _root_.ConstrainedForest.Law.Payoff.term
+pt_derive _root_.ConstrainedForest.Law.Payoff.objective
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.face
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.directLinks
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.treeFee
+pt_derive _root_.ConstrainedForest.Law.HitPlan.score
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.longTest
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Link.live
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Link.extraCost
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sourcePrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.bid
+pt_derive _root_.ConstrainedForest.Law.Offers.credit
+pt_derive _root_.ConstrainedForest.Law.Offers.score
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.reachLevels
+pt_derive _root_.ConstrainedForest.FourWay.Levels.choose
+pt_via Instance.TrailSystem.prices using pricesTest
+end ConstrainedForest.PT

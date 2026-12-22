@@ -1,0 +1,43 @@
+import PTTables
+set_option autoImplicit false
+set_option maxRecDepth 4096
+namespace ConstrainedForest.PT
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+pt_derive _root_.ConstrainedForest.Strata.splice
+pt_derive _root_.ConstrainedForest.Strata.frontier
+pt_derive _root_.ConstrainedForest.Strata.widen
+pt_derive _root_.ConstrainedForest.Strata.squashRow
+pt_derive _root_.ConstrainedForest.Strata.squash
+pt_derive _root_.ConstrainedForest.Strata.regions
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.trialBook
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.pieceFee
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.outerEdge
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.high
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.groupPrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sigma
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.own
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.portKeys
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.ports
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.weightedDist
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sourceBook
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.ordList
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.tabulate
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sampleTree
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.atSource
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sites
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.ownerPrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.quickPairs
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.steady
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.units
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.seniors
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.expectedBill
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.startPrice
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.regionList
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.sparseAt
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.Trades.oldPart
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.accepts
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.chosenColor
+pt_derive _root_.ConstrainedForest.Instance.TrailSystem.needsForce
+end ConstrainedForest.PT
